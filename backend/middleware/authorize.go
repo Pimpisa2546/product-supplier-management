@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"net/http"
+	"log"
 	"os"
 	"strings"
 
@@ -14,7 +15,7 @@ var jwtSecret = []byte(getJwtSecret())
 func getJwtSecret() string {
 	secret := os.Getenv("JWT_SECRET")
 	if secret == "" {
-		return "fallback-secret-key"
+		log.Fatal("JWT_SECRET environment variable is required")
 	}
 	return secret
 }

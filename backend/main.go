@@ -32,8 +32,11 @@ func main() {
 	r := gin.Default()
 
 	r.Use(cors.New(cors.Config{
+		// AllowOrigins: []string{
+		// 	"http://localhost:5173",
+		// },
 		AllowOrigins: []string{
-			"http://localhost:5173","https://product-supplier-management-three.vercel.app",
+			"https://product-supplier-management-three.vercel.app",
 		},
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
